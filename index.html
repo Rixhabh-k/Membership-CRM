@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership CRM</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+    <!-- Google font  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="main">
+        <!-- add user popup starts here  -->
+        <div id="addusers">
+            <div class="addUserForm">
+                <form id="memberForm">
+                    <div class="memberName">
+                        <label>Full Name</label>
+                        <input type="text" name="fullName" id="MemberName" placeholder="Member name">
+                    </div>
+
+                    <div class="memberDoj">
+                        <label>Date of joining</label>
+                        <input type="date" name="doj" id="MemberDOJ">
+                    </div>
+
+                    <div class="memberGender">
+                        <label>Gender</label>
+                        <select id="memberGender" name="gender">
+                            <option value="">Select gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="memberAge">
+                        <label>Member Age</label>
+                        <input type="number" name="age" id="memberAge">
+                    </div>
+
+                    <div class="memberContact">
+                        <label>Contact Number</label>
+                        <input type="number" name="contact" id="memberContact">
+                    </div>
+
+                    <div class="memberFees">
+                        <label>Member Fees</label>
+                        <input type="number" name="fees" id="memberFees">
+                    </div>
+
+                    <div class="memberStatus">
+                        <label>Member Status</label>
+                        <select id="memberStatus" name="status">
+                            <option value="">Select Status</option>
+                            <option value="active">Active</option>
+                            <option value="paused">Paused</option>
+                        </select>
+                    </div>
+
+                    <div class="memberPhoto">
+                        <label>Member Photo</label>
+                        <input type="file" name="photo" id="memberPhoto">
+                    </div>
+
+                    <div class="submit">
+                        <button type="submit" class="addMember">Submit</button>
+                        <button type="button" class="cancelMember">Cancel</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+        <!-- add user popup ends here  -->
+        <div class="dashboard">
+            <div class="sidebar">
+
+                <div class="user-profile">
+                    <img id="userProfilePic" src="https://i.pinimg.com/1200x/62/16/9f/62169fb4f961f71ff689f1d6a215dc6f.jpg" alt="">
+                    <h1 id="userName">Rishabh</h1>
+                </div>
+                <div id="dashboardTab" class="tabs activeTabs">
+                    <h1><span><i class="ri-dashboard-fill"></i></span> Dashboard</h1>
+                </div>
+
+                <div class="tabs" id="addMemberBtn">
+                    <h1><span><i class="ri-user-fill"></i></span> Add Members</h1>
+                </div>
+
+                <div id="manageMemberTab" class="tabs">
+                    <h1><span><i class="ri-sound-module-line"></i></span> Manage Members</h1>
+                </div>
+
+                <div id="renewTab" class="tabs">
+                    <h1><span><i class="ri-recycle-line"></i></span> Renewal</h1>
+                </div>
+
+                <div id="settingTab" class="tabs">
+                    <h1><span><i class="ri-settings-4-fill"></i></span> Settings</h1>
+                </div>
+
+
+            </div>
+
+            <div class="main">
+                <div class="top-cards">
+                    <div class="card">
+                        <div class="card-icon"><i class="ri-group-fill"></i></div>
+                        <div class="card-info">
+                            <h1>Total Members</h1>
+                            <p id="totalMembers">0</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"><i class="ri-timer-flash-line"></i></div>
+                        <div class="card-info">
+                            <h1>Active Members</h1>
+                            <p id="activeCount">0</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"><i class="ri-wallet-3-fill"></i></div>
+                        <div class="card-info">
+                            <h1>Total Revenue</h1>
+                            <p id="totalRevenue">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content">
+
+                    <div class="users-warper">
+                        <div class="user-heading">
+                            <h1>Recently Joined Members</h1>
+                        </div>
+
+                        <div class="all-users">
+                            <!-- <div class="users">
+                                <div class="user-pic">
+                                    <img src="https://i.pinimg.com/1200x/7e/a0/38/7ea038488e43e5fec504d17fedc52723.jpg"
+                                        alt="">
+                                </div>
+
+                                <div class="user-info">
+                                    <h1>Gaurav Kumar</h1>
+                                    <p>Membership Number: CA-354534</p>
+                                </div>
+                            </div> -->
+
+
+
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="appendCard" id="manageMembers">
+
+                    <!-- cards  -->
+
+                    <!-- <div id="editMember">
+                        <div class="edit-wraper">
+                            <form id="editMemberForm">
+
+                                <div class="edit-memberName">
+                                    <label>Full Name</label>
+                                    <input type="text" name="editFullName" id="editMemberName"
+                                        placeholder="Edit member name">
+                                </div>
+
+                                <div class="edit-memberDoj">
+                                    <label>Date of joining</label>
+                                    <input type="date" name="editDoj" id="editMemberDOJ">
+                                </div>
+
+                                <div class="edit-memberGender">
+                                    <label>Gender</label>
+                                    <select id="editMemberGender" name="editGender">
+                                        <option value="">Select gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                    </select>
+                                </div>
+
+                                <div class="edit-memberAge">
+                                    <label>Member Age</label>
+                                    <input type="number" name="editAge" id="editMemberAge">
+                                </div>
+
+                                <div class="edit-memberContact">
+                                    <label>Contact Number</label>
+                                    <input type="number" name="editContact" id="editMemberContact">
+                                </div>
+
+                                <div class="edit-memberFees">
+                                    <label>Member Fees</label>
+                                    <input type="number" name="editFees" id="editMemberFees">
+                                </div>
+
+                                <div class="edit-memberStatus">
+                                    <label>Member Status</label>
+                                    <select id="editMemberStatus" name="editStatus">
+                                        <option value="">Select Status</option>
+                                        <option value="active">Active</option>
+                                        <option value="paused">Paused</option>
+                                    </select>
+                                </div>
+
+                                <div class="edit-memberPhoto">
+                                    <label>Member Photo</label>
+                                    <input type="file" name="editPhoto" id="editMemberPhoto">
+                                </div>
+
+                                <div class="edit-submit">
+                                    <button type="submit" class="updateMember">
+                                        Update
+                                    </button>
+
+                                    <button type="button" class="cancelEditMember">
+                                        Cancel
+                                    </button>
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div> -->
+
+
+                    <h1>Manage Members</h1>
+                    
+
+
+                    <hr>
+
+                    <div class="memberTable">
+                        <div class="filed">
+                            <h1>Member Id</h1>
+                        </div>
+
+                        <div class="filed">
+                            <h1>Full Name</h1>
+                        </div>
+
+                        <div class="filed">
+                            <h1>Contact</h1>
+                        </div>
+
+                        <div class="filed">
+                            <h1>Membership</h1>
+                        </div>
+
+                        <div class="filed">
+                            <h1>Status</h1>
+                        </div>
+
+                        <div class="filed">
+                            <h1>Actions</h1>
+                        </div>
+                    </div>
+
+                    <div class="members-wrapper">
+
+                        <!-- members list  -->
+
+                    </div>
+
+
+                </div>
+
+                <div id="renewMembers">
+
+                    <h1>Renew Members</h1>
+
+                    <hr>
+
+                    <div class="memberTable">
+                        <div class="filed">
+                            <h1>Member Id</h1>
+                        </div>
+
+                        <div class="filed">
+                            <h1>Full Name</h1>
+                        </div>
+
+                        <div class="filed">
+                            <h1>Date Of Join</h1>
+                        </div>
+
+                        <div class="filed">
+                            <h1>Membership</h1>
+                        </div>
+
+                        <div class="filed">
+                            <h1>Status</h1>
+                        </div>
+
+                        <div class="filed">
+                            <h1>Actions</h1>
+                        </div>
+                    </div>
+
+                    <div class="renewMembers-wraper">
+
+                        <!-- members list  -->
+
+                    </div>
+                </div>
+
+                <div id="settings">
+                    <h1>Settings</h1>
+                    <hr>
+                    <div class="settingForm">
+                        <form id="editUserForm">
+                            <div class="username">
+                                <label for="name">Username</label>
+                                <input type="text" name="username" id="username">
+                            </div>
+
+                            <div class="userProfile">
+                                <label for="userPic">User Profile</label>
+                                <input type="file" name="userpic" id="userPic">
+                            </div>
+
+                            <div  class="update">
+                                <button class="update-settings">Update</button>
+                                
+                            </div>
+                        </form>
+                        <!-- <button  class="resetRevenue">Reset Revenue</button> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
